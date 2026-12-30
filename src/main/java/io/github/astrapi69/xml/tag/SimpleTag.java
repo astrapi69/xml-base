@@ -317,13 +317,13 @@ public class SimpleTag implements Serializable
 	 *
 	 * @param name
 	 *            the name
-	 * @return the string
+	 * @return the value of the removed attribute, or null if there is no such attribute
 	 */
 	public String removeAttribute(final String name)
 	{
 		if (getAttributes() != null)
 		{
-			getAttributes().remove(name);
+			return getAttributes().remove(name);
 		}
 		return null;
 	}
