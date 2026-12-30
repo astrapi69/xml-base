@@ -33,7 +33,9 @@ import org.xml.sax.SAXException;
 import io.github.astrapi69.throwable.RuntimeExceptionDecorator;
 
 /**
- * The class {@link TemplateHandler}
+ * The class {@link TemplateHandler} writes a template and fills in its data: a text that is a
+ * dollar sign and the name of a value, such as <code>$email</code>, is replaced by that value,
+ * which is escaped like every other text. A text that names no value stays as it is
  */
 public class TemplateHandler extends WriterHandler
 {
@@ -62,19 +64,17 @@ public class TemplateHandler extends WriterHandler
 	@Override
 	protected void write(final String s) throws SAXException
 	{
-		RuntimeExceptionDecorator.decorate(() -> {
-			if (s.startsWith("$"))
-			{
-				final String newValue = data.get(s.substring(1));
+		RuntimeExceptionDecorator.decorate(() -> getWriter().write(s));
+	}
 
-				getWriter().append(newValue);
-
-			}
-			else
-			{
-				getWriter().append(s);
-			}
-		});
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	protected String toText(final String text)
+	{
+		final String value = text.startsWith("$") ? data.get(text.substring(1)) : null;
+		return value != null ? value : text;
 	}
 
 }

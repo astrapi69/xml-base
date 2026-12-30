@@ -62,21 +62,22 @@ public class WrittenTextTest
 	}
 
 	@Test
-	void aCopy_writesTextAndAttributesUnescaped() throws Exception
+	void aCopy_holdsTheSameTextAndAttributes() throws Exception
 	{
-		assertEquals("<a b=\"1 < 2 & \"3\"\n\">4 < 5 & 6 > 5</a>", copy(XML));
+		assertEquals(XML, copy(XML));
 	}
 
 	@Test
-	void aTemplate_writesAValueUnescaped() throws Exception
+	void aTemplate_writesAValueAsText() throws Exception
 	{
-		assertEquals("<a>4 < 5 & 6</a>", fill("<a>$value</a>", Map.of("value", "4 < 5 & 6")));
+		assertEquals("<a>4 &lt; 5 &amp; 6</a>",
+			fill("<a>$value</a>", Map.of("value", "4 < 5 & 6")));
 	}
 
 	@Test
-	void aTemplate_writesNullForATextWithoutAValue() throws Exception
+	void aTemplate_keepsATextWithoutAValue() throws Exception
 	{
-		assertEquals("<a>null</a>", fill("<a>$5</a>", Map.of("value", "4")));
+		assertEquals("<a>$5</a>", fill("<a>$5</a>", Map.of("value", "4")));
 	}
 
 }
