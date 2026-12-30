@@ -32,8 +32,11 @@ import java.io.Serializable;
 public class ChildTagPosition implements Serializable
 {
 
+	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = 1L;
+	/** The child tag. */
 	private Tag child;
+	/** The position of the child tag in the content of its parent. */
 	private Integer position;
 
 	/**

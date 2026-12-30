@@ -41,6 +41,13 @@ public class ValidatorHandler extends DefaultHandler
 	private boolean validationError;
 
 	/**
+	 * Creates a new {@link ValidatorHandler} object
+	 */
+	public ValidatorHandler()
+	{
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	@Override
