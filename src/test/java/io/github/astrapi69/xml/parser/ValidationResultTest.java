@@ -25,11 +25,13 @@
 package io.github.astrapi69.xml.parser;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 
 import org.junit.jupiter.api.Test;
+import org.xml.sax.SAXParseException;
 
 import io.github.astrapi69.file.search.PathFinder;
 
@@ -58,11 +60,9 @@ public class ValidationResultTest
 	}
 
 	@Test
-	public void aFileThatDoesNotFitTheSchema_reportsAnError() throws Exception
+	public void aFileThatDoesNotFitTheSchema_endsWithAnException()
 	{
-		final ValidatorHandler handler = validate("xml2xsdTest.xml");
-		assertTrue(handler.isValidationError());
-		assertTrue(handler.isValid());
+		assertThrows(SAXParseException.class, () -> validate("xml2xsdTest.xml"));
 	}
 
 	@Test
