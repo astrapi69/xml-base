@@ -26,6 +26,7 @@ package io.github.astrapi69.xml.tag;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -331,13 +332,13 @@ public class Tag implements Serializable
 	 *
 	 * @param name
 	 *            the name
-	 * @return the string
+	 * @return the value of the removed attribute, or null if there is no such attribute
 	 */
 	public String removeAttribute(final String name)
 	{
 		if (getAttributes() != null)
 		{
-			getAttributes().remove(name);
+			return getAttributes().remove(name);
 		}
 		return null;
 	}
@@ -390,9 +391,10 @@ public class Tag implements Serializable
 	}
 
 	/**
-	 * Creates from this {@link Tag} object an xml string.
+	 * Creates from this {@link Tag} object an xml string. The children stand at their positions in
+	 * the content, those with the same position in the order they were added.
 	 *
-	 * @return the string buffer
+	 * @return the xml string
 	 */
 	public String toXmlString()
 	{
@@ -409,19 +411,16 @@ public class Tag implements Serializable
 			buffer.append(">");
 			if (getChildren() != null && !getChildren().isEmpty())
 			{
-				String processingContent = getContent();
+				final List<ChildTagPosition> inOrder = new ArrayList<>(getChildren());
+				inOrder.sort(Comparator.comparing(ChildTagPosition::getPosition));
 				int lastPosition = 0;
-				for (final ChildTagPosition child : getChildren())
+				for (final ChildTagPosition child : inOrder)
 				{
-					final String subContent = getContent().substring(lastPosition,
-						child.getPosition());
-					lastPosition = child.getPosition();
-					processingContent = processingContent.substring(lastPosition,
-						processingContent.length());
-					buffer.append(subContent);
+					buffer.append(getContent(), lastPosition, child.getPosition());
 					buffer.append(child.getChild().toXmlString());
+					lastPosition = child.getPosition();
 				}
-				buffer.append(processingContent);
+				buffer.append(getContent().substring(lastPosition));
 			}
 			else
 			{

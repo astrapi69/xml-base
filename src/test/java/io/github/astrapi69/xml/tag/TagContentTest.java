@@ -26,7 +26,6 @@ package io.github.astrapi69.xml.tag;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -56,41 +55,52 @@ public class TagContentTest
 	}
 
 	@Test
-	public void toXmlString_losesTheContentAfterTheLastChild_withTwoChildren()
+	public void toXmlString_keepsTheWholeContent_withTwoChildren()
 	{
 		final Tag parent = parent();
 		parent.addChild(child("x"), 2);
 		parent.addChild(child("y"), 4);
-		assertEquals("<p>ab<x/>cd<y/>gh</p>", parent.toXmlString());
+		assertEquals("<p>ab<x/>cd<y/>efgh</p>", parent.toXmlString());
 	}
 
 	@Test
-	public void toXmlString_fails_whenTheSecondChildStandsInTheBackHalf()
+	public void toXmlString_keepsTheWholeContent_whenTheSecondChildStandsInTheBackHalf()
 	{
 		final Tag parent = parent();
 		parent.addChild(child("x"), 2);
 		parent.addChild(child("y"), 7);
-		assertThrows(StringIndexOutOfBoundsException.class, parent::toXmlString);
+		assertEquals("<p>ab<x/>cdefg<y/>h</p>", parent.toXmlString());
 	}
 
 	@Test
-	public void toXmlString_fails_whenTheChildrenAreNotAddedInTheirOrder()
+	public void toXmlString_keepsTheOrderOfTheChildren_withTheSamePosition()
+	{
+		final Tag parent = parent();
+		parent.addChild(child("y"), 0);
+		parent.addChild(child("x"), 0);
+		parent.addChild(child("z"), 8);
+		assertEquals("<p><y/><x/>abcdefgh<z/></p>", parent.toXmlString());
+	}
+
+	@Test
+	public void toXmlString_putsTheChildrenAtTheirPositions_whenTheyAreNotAddedInTheirOrder()
 	{
 		final Tag parent = parent();
 		parent.addChild(child("y"), 4);
 		parent.addChild(child("x"), 2);
-		assertThrows(StringIndexOutOfBoundsException.class, parent::toXmlString);
+		assertEquals("<p>ab<x/>cd<y/>efgh</p>", parent.toXmlString());
+		assertEquals(4, parent.getChildren().get(0).getPosition());
 	}
 
 	@Test
-	public void removeAttribute_returnsNothing()
+	public void removeAttribute_returnsTheRemovedValue()
 	{
 		final Tag tag = parent();
 		tag.addAttribute("class", "box");
-		assertNull(tag.removeAttribute("class"));
+		assertEquals("box", tag.removeAttribute("class"));
 		final SimpleTag simpleTag = SimpleTag.builder().name("p").build();
 		simpleTag.addAttribute("class", "box");
-		assertNull(simpleTag.removeAttribute("class"));
+		assertEquals("box", simpleTag.removeAttribute("class"));
 	}
 
 	@Test
