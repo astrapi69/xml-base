@@ -89,13 +89,13 @@ public class ValidatorHandler extends DefaultHandler
 	}
 
 	/**
-	 * Checks if is validation error.
+	 * Checks if no validation error was reported; a warning is no validation error.
 	 *
-	 * @return true, if is validation error
+	 * @return true, if no validation error was reported
 	 */
 	public boolean isValid()
 	{
-		return isValidationError();
+		return !isValidationError();
 	}
 
 	/**

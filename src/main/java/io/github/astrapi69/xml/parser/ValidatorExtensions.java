@@ -52,9 +52,9 @@ public final class ValidatorExtensions
 	 * @param xml
 	 *            the xml
 	 * @param errorHandler
-	 *            the error handler
+	 *            the error handler for the parsing of the xsd and of the xml
 	 * @throws SAXException
-	 *             If a SAX error occurs during parsing.
+	 *             If a SAX error occurs during parsing, or if the xml does not fit the xsd
 	 * @throws ParserConfigurationException
 	 *             if a DocumentBuilder cannot be created which satisfies the configuration
 	 *             requested.
@@ -99,7 +99,7 @@ public final class ValidatorExtensions
 			.newDocumentBuilder(schemaUrl);
 		builder.setErrorHandler(handler);
 		builder.parse(xmlDocumentUrl);
-		return !handler.isValid();
+		return handler.isValid();
 	}
 
 }
