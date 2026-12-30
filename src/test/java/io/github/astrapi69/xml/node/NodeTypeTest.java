@@ -41,22 +41,20 @@ public class NodeTypeTest
 {
 
 	/**
-	 * The value is the constant of {@link org.w3c.dom.Node}, the name is what
-	 * {@link NodeType#getNodeType(short)} makes of it
+	 * The value is the constant of {@link org.w3c.dom.Node}, the name is its node type
 	 */
 	@ParameterizedTest(name = "{0} is {1}")
-	@CsvSource({ "1, ATTRIBUTE_NODE", "2, CDATA_SECTION_NODE", "3, COMMENT_NODE",
-			"4, DOCUMENT_FRAGMENT_NODE", "5, DOCUMENT_NODE", "6, DOCUMENT_TYPE_NODE",
-			"7, ELEMENT_NODE", "8, ENTITY_NODE", "9, ENTITY_REFERENCE_NODE", "10, NOTATION_NODE",
-			"11, PROCESSING_INSTRUCTION_NODE", "12, TEXT_NODE" })
+	@CsvSource({ "1, ELEMENT_NODE", "2, ATTRIBUTE_NODE", "3, TEXT_NODE", "4, CDATA_SECTION_NODE",
+			"5, ENTITY_REFERENCE_NODE", "6, ENTITY_NODE", "7, PROCESSING_INSTRUCTION_NODE",
+			"8, COMMENT_NODE", "9, DOCUMENT_NODE", "10, DOCUMENT_TYPE_NODE",
+			"11, DOCUMENT_FRAGMENT_NODE", "12, NOTATION_NODE" })
 	public void getNodeType_namesTheType(final short value, final NodeType expected)
 	{
 		assertEquals(expected, NodeType.getNodeType(value));
 	}
 
 	/**
-	 * A value next to the range of the constants is no node type; 13 is the ordinal of
-	 * {@link NodeType#UNDEFINED} itself
+	 * A value next to the range of the constants is no node type
 	 */
 	@ParameterizedTest
 	@ValueSource(shorts = { -1, 0, 13, 14 })
@@ -73,8 +71,8 @@ public class NodeTypeTest
 	{
 		final Document document = DocumentFactory.newDocument();
 		assertEquals(NodeType.ATTRIBUTE_NODE, NodeType.getNodeType(document.createElement("a")));
-		assertEquals(NodeType.COMMENT_NODE, NodeType.getNodeType(document.createTextNode("a")));
-		assertEquals(NodeType.ENTITY_REFERENCE_NODE, NodeType.getNodeType(document));
+		assertEquals(NodeType.TEXT_NODE, NodeType.getNodeType(document.createTextNode("a")));
+		assertEquals(NodeType.DOCUMENT_NODE, NodeType.getNodeType(document));
 	}
 
 }
