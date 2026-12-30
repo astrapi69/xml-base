@@ -60,11 +60,22 @@ public class ValidatorHandler extends DefaultHandler
 		setSaxParseException(exception);
 	}
 
+	/**
+	 * Gets the last reported {@link SAXParseException}
+	 *
+	 * @return the last reported {@link SAXParseException}
+	 */
 	public SAXParseException getSaxParseException()
 	{
 		return saxParseException;
 	}
 
+	/**
+	 * Sets the last reported {@link SAXParseException}
+	 *
+	 * @param saxParseException
+	 *            the last reported {@link SAXParseException}
+	 */
 	public void setSaxParseException(SAXParseException saxParseException)
 	{
 		this.saxParseException = saxParseException;
@@ -80,11 +91,22 @@ public class ValidatorHandler extends DefaultHandler
 		return isValidationError();
 	}
 
+	/**
+	 * Gets the flag that signals if a validation error was reported
+	 *
+	 * @return the flag that signals if a validation error was reported
+	 */
 	public boolean isValidationError()
 	{
 		return validationError;
 	}
 
+	/**
+	 * Sets the flag that signals if a validation error was reported
+	 *
+	 * @param validationError
+	 *            the flag that signals if a validation error was reported
+	 */
 	public void setValidationError(boolean validationError)
 	{
 		this.validationError = validationError;

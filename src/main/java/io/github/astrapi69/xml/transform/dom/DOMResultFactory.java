@@ -36,8 +36,12 @@ import io.github.astrapi69.xml.transform.TransformerFactoryInitializer;
  * The factory class {@link DOMResultFactory} provides factory methods for creating
  * {@link DOMResult} objects
  */
-public class DOMResultFactory
+public final class DOMResultFactory
 {
+
+	private DOMResultFactory()
+	{
+	}
 
 	/**
 	 * Creates a new {@link DOMResult} object from the given {@link String} object

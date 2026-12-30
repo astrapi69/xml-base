@@ -31,7 +31,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.File;
 import java.io.IOException;
 import java.io.StringWriter;
-import java.util.List;
 import java.util.Map;
 
 import javax.xml.parsers.ParserConfigurationException;
@@ -45,7 +44,6 @@ import org.xml.sax.SAXException;
 import io.github.astrapi69.file.compare.CompareFileExtensions;
 import io.github.astrapi69.file.compare.api.IFileContentResultBean;
 import io.github.astrapi69.file.create.FileFactory;
-import io.github.astrapi69.file.csv.CsvFileExtensions;
 import io.github.astrapi69.file.delete.DeleteFileExtensions;
 import io.github.astrapi69.file.search.PathFinder;
 import io.github.astrapi69.file.write.StoreFileExtensions;
@@ -68,9 +66,7 @@ public class TemplateHandlerTest
 		final String expectedFileName = "expected.html";
 		final File template = new File(testResDir, templateName + ".xml");
 		final File expected = new File(testResDir, expectedFileName);
-		final File input = new File(testResDir, templateName + ".cvs");
-		final List<Map<String, String>> testData = CsvFileExtensions.getCvsAsListMap(input);
-		final Map<String, String> oneline = testData.get(0);
+		final Map<String, String> oneline = Map.of("email", "fritsche.com", "password", "xxx");
 		final StringWriter writer = new StringWriter();
 		final TemplateHandler handler = new TemplateHandler(oneline, writer);
 		try
@@ -102,14 +98,9 @@ public class TemplateHandlerTest
 	 * Test method for {@link TemplateHandler#startElement(String, String, String, Attributes)}
 	 */
 	@Test
-	public void testStartElement() throws IOException, SAXException
+	public void testStartElement() throws SAXException
 	{
-		// The resources destination dir
-		final File testResDir = PathFinder.getSrcTestResourcesDir();
-		final String templateName = "LoginAsProvider";
-		final File input = new File(testResDir, templateName + ".cvs");
-		final List<Map<String, String>> testData = CsvFileExtensions.getCvsAsListMap(input);
-		final Map<String, String> oneline = testData.get(0);
+		final Map<String, String> oneline = Map.of("email", "fritsche.com", "password", "xxx");
 		final StringWriter writer = new StringWriter();
 		final TemplateHandler handler = new TemplateHandler(oneline, writer);
 

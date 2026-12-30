@@ -41,6 +41,10 @@ public final class SchemaInitializer
 	/** The Constant HTTP_WWW_W3_ORG_2001_XML_SCHEMA is a value for the schema language */
 	private static final String HTTP_WWW_W3_ORG_2001_XML_SCHEMA = "http://www.w3.org/2001/XMLSchema";
 
+	private SchemaInitializer()
+	{
+	}
+
 	/**
 	 * Factory method for create a new {@link Schema} object from the given {@link File} object and
 	 * the given {@link ErrorHandler} object

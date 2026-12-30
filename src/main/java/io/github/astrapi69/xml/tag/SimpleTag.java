@@ -52,10 +52,27 @@ public class SimpleTag implements Serializable
 	/** The name of the tag. */
 	private String name;
 
+	/**
+	 * Creates a new {@link SimpleTag} object without any values
+	 */
 	public SimpleTag()
 	{
 	}
 
+	/**
+	 * Creates a new {@link SimpleTag} object with the given values
+	 *
+	 * @param attributes
+	 *            the attributes of the tag
+	 * @param children
+	 *            the children of the tag
+	 * @param content
+	 *            the content of the tag
+	 * @param endTag
+	 *            the flag that signals if the tag has an end tag
+	 * @param name
+	 *            the name
+	 */
 	public SimpleTag(Map<String, String> attributes, List<SimpleTag> children, String content,
 		boolean endTag, String name)
 	{
@@ -66,6 +83,11 @@ public class SimpleTag implements Serializable
 		this.name = name;
 	}
 
+	/**
+	 * Creates a new builder for {@link SimpleTag} objects
+	 *
+	 * @return the new builder
+	 */
 	public static SimpleTagBuilder builder()
 	{
 		return new SimpleTagBuilder();
@@ -105,6 +127,13 @@ public class SimpleTag implements Serializable
 		return getChildren().add(child);
 	}
 
+	/**
+	 * Checks if the given object can be equal to this object, so that a subclass can refuse it
+	 *
+	 * @param other
+	 *            the other object
+	 * @return true, if the given object can be equal to this object
+	 */
 	protected boolean canEqual(final Object other)
 	{
 		return other instanceof SimpleTag;
@@ -151,44 +180,92 @@ public class SimpleTag implements Serializable
 		return true;
 	}
 
+	/**
+	 * Gets the attributes of the tag
+	 *
+	 * @return the attributes of the tag
+	 */
 	public Map<String, String> getAttributes()
 	{
 		return this.attributes;
 	}
 
+	/**
+	 * Sets the attributes of the tag
+	 *
+	 * @param attributes
+	 *            the attributes of the tag
+	 * @return this object
+	 */
 	public SimpleTag setAttributes(Map<String, String> attributes)
 	{
 		this.attributes = attributes;
 		return this;
 	}
 
+	/**
+	 * Gets the children of the tag
+	 *
+	 * @return the children of the tag
+	 */
 	public List<SimpleTag> getChildren()
 	{
 		return this.children;
 	}
 
+	/**
+	 * Sets the children of the tag
+	 *
+	 * @param children
+	 *            the children of the tag
+	 * @return this object
+	 */
 	public SimpleTag setChildren(List<SimpleTag> children)
 	{
 		this.children = children;
 		return this;
 	}
 
+	/**
+	 * Gets the content of the tag
+	 *
+	 * @return the content of the tag
+	 */
 	public String getContent()
 	{
 		return this.content;
 	}
 
+	/**
+	 * Sets the content of the tag
+	 *
+	 * @param content
+	 *            the content of the tag
+	 * @return this object
+	 */
 	public SimpleTag setContent(String content)
 	{
 		this.content = content;
 		return this;
 	}
 
+	/**
+	 * Gets the name
+	 *
+	 * @return the name
+	 */
 	public String getName()
 	{
 		return this.name;
 	}
 
+	/**
+	 * Sets the name
+	 *
+	 * @param name
+	 *            the name
+	 * @return this object
+	 */
 	public SimpleTag setName(String name)
 	{
 		this.name = name;
@@ -212,11 +289,23 @@ public class SimpleTag implements Serializable
 		return result;
 	}
 
+	/**
+	 * Gets the flag that signals if the tag has an end tag
+	 *
+	 * @return the flag that signals if the tag has an end tag
+	 */
 	public boolean isEndTag()
 	{
 		return this.endTag;
 	}
 
+	/**
+	 * Sets the flag that signals if the tag has an end tag
+	 *
+	 * @param endTag
+	 *            the flag that signals if the tag has an end tag
+	 * @return this object
+	 */
 	public SimpleTag setEndTag(boolean endTag)
 	{
 		this.endTag = endTag;
@@ -255,6 +344,11 @@ public class SimpleTag implements Serializable
 		return false;
 	}
 
+	/**
+	 * Creates a new builder with the values of this object
+	 *
+	 * @return the new builder
+	 */
 	public SimpleTagBuilder toBuilder()
 	{
 		return new SimpleTagBuilder().attributes(this.attributes).children(this.children)
@@ -341,6 +435,9 @@ public class SimpleTag implements Serializable
 		return buffer.toString();
 	}
 
+	/**
+	 * The builder for {@link SimpleTag} objects
+	 */
 	public static class SimpleTagBuilder
 	{
 		private Map<String, String> attributes;
@@ -353,35 +450,75 @@ public class SimpleTag implements Serializable
 		{
 		}
 
+		/**
+		 * Sets the attributes of the tag
+		 *
+		 * @param attributes
+		 *            the attributes of the tag
+		 * @return this builder
+		 */
 		public SimpleTagBuilder attributes(Map<String, String> attributes)
 		{
 			this.attributes = attributes;
 			return this;
 		}
 
+		/**
+		 * Creates a new {@link SimpleTag} object with the values of this builder
+		 *
+		 * @return the new object
+		 */
 		public SimpleTag build()
 		{
 			return new SimpleTag(attributes, children, content, endTag, name);
 		}
 
+		/**
+		 * Sets the children of the tag
+		 *
+		 * @param children
+		 *            the children of the tag
+		 * @return this builder
+		 */
 		public SimpleTagBuilder children(List<SimpleTag> children)
 		{
 			this.children = children;
 			return this;
 		}
 
+		/**
+		 * Sets the content of the tag
+		 *
+		 * @param content
+		 *            the content of the tag
+		 * @return this builder
+		 */
 		public SimpleTagBuilder content(String content)
 		{
 			this.content = content;
 			return this;
 		}
 
+		/**
+		 * Sets the flag that signals if the tag has an end tag
+		 *
+		 * @param endTag
+		 *            the flag that signals if the tag has an end tag
+		 * @return this builder
+		 */
 		public SimpleTagBuilder endTag(boolean endTag)
 		{
 			this.endTag = endTag;
 			return this;
 		}
 
+		/**
+		 * Sets the name
+		 *
+		 * @param name
+		 *            the name
+		 * @return this builder
+		 */
 		public SimpleTagBuilder name(String name)
 		{
 			this.name = name;

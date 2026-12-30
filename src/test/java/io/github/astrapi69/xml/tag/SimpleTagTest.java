@@ -30,15 +30,16 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
+import java.io.StringWriter;
 
 import org.apache.velocity.VelocityContext;
-import org.apache.velocity.app.Velocity;
+import org.apache.velocity.app.VelocityEngine;
+import org.apache.velocity.runtime.RuntimeConstants;
 import org.junit.jupiter.api.Test;
 import org.meanbean.test.BeanTester;
 
 import io.github.astrapi69.collection.list.ListFactory;
 import io.github.astrapi69.collection.map.MapFactory;
-import io.github.astrapi69.velocity.VelocityExtensions;
 import nl.jqno.equalsverifier.EqualsVerifier;
 
 /**
@@ -139,14 +140,19 @@ public class SimpleTagTest
 		assertEquals(expected, actual);
 		/* Merge the created velocity template from the tag and merge it with the context. */
 		final String velocityTemplate = actual;
-		/* first, we init the runtime engine. Defaults are fine. */
-		Velocity.init();
+		/* the engine keeps the white space around a directive, as Velocity 1.7 did */
+		final VelocityEngine engine = new VelocityEngine();
+		engine.setProperty(RuntimeConstants.SPACE_GOBBLING,
+			RuntimeConstants.SpaceGobbling.BC.toString());
+		engine.init();
 
 		/* lets make a Context and put data into it */
 		final VelocityContext context = new VelocityContext();
 		/* put the tag into the context */
 		context.put(tag.getName(), tag);
-		actual = VelocityExtensions.merge(context, velocityTemplate);
+		final StringWriter merged = new StringWriter();
+		engine.evaluate(context, merged, "tag", velocityTemplate);
+		actual = merged.toString();
 		expected = "<div\n" + " wicket:id=\"contentLabel\"\n" + " class=\"myClass\"\n" + " >xy\n"
 			+ "<span\n" + " wicket:id=\"name\"\n" + " class=\"other\"\n" + " >Hello \n" + "<b\n"
 			+ ">world\n" + "</b>\n" + "</span>\n" + "</div>\n";

@@ -1,22 +1,14 @@
 dependencies {
-
-    compileOnly libs.lombok
-    annotationProcessor libs.lombok
-    testCompileOnly libs.lombok
-    testAnnotationProcessor libs.lombok
-
     implementation libs.throwable
 
-    testImplementation libs.jobj.core
-    testImplementation libs.silly.collection
-    testImplementation libs.silly.bean
-    testImplementation libs.xercesImpl
-    testImplementation libs.silly.io
-    testImplementation libs.file.worker
-    testImplementation libs.velocity.extensions
-    testImplementation libs.velocity
     testImplementation libs.equalsverifier
-    // Note: use of bundles...
-    testImplementation libs.bundles.unit.testing
+    testImplementation libs.file.worker
+    testImplementation libs.jobj.core
+    testImplementation libs.junit.jupiter
+    testImplementation libs.meanbean
+    testImplementation libs.silly.collection
+    testImplementation libs.silly.io
+    testImplementation libs.velocity.engine.core
+    testImplementation libs.xercesImpl
     testRuntimeOnly libs.junit.platform.launcher
 }
