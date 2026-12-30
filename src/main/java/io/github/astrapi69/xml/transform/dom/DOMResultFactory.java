@@ -34,7 +34,8 @@ import io.github.astrapi69.xml.transform.TransformerFactoryInitializer;
 
 /**
  * The factory class {@link DOMResultFactory} provides factory methods for creating
- * {@link DOMResult} objects
+ * {@link DOMResult} objects. An xml that refers to an external DTD or an external entity ends with
+ * a {@link TransformerException}
  */
 public final class DOMResultFactory
 {

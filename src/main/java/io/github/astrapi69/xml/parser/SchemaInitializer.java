@@ -26,6 +26,9 @@ package io.github.astrapi69.xml.parser;
 
 import java.io.File;
 
+import javax.xml.XMLConstants;
+import javax.xml.transform.Source;
+import javax.xml.transform.stream.StreamSource;
 import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
 
@@ -33,13 +36,12 @@ import org.xml.sax.ErrorHandler;
 import org.xml.sax.SAXException;
 
 /**
- * The class {@link SchemaInitializer} provides method for initialize {@link Schema} objects
+ * The class {@link SchemaInitializer} provides method for initialize {@link Schema} objects with
+ * the {@link SchemaFactory} of the JDK. A schema that refers to an external DTD or an external
+ * entity is refused with a {@link SAXException}; the schemas it includes or imports are loaded
  */
 public final class SchemaInitializer
 {
-
-	/** The Constant HTTP_WWW_W3_ORG_2001_XML_SCHEMA is a value for the schema language */
-	private static final String HTTP_WWW_W3_ORG_2001_XML_SCHEMA = "http://www.w3.org/2001/XMLSchema";
 
 	private SchemaInitializer()
 	{
@@ -60,15 +62,26 @@ public final class SchemaInitializer
 	public static Schema newSchema(final File xsd, final ErrorHandler errorHandler)
 		throws SAXException
 	{
-		// Create a new instance for an XSD-aware SchemaFactory
-		final SchemaFactory schemaFactory = SchemaFactory
-			.newInstance(HTTP_WWW_W3_ORG_2001_XML_SCHEMA);
+		return newSchema(new StreamSource(xsd), errorHandler);
+	}
 
-		// Set the ErrorHandler implementation.
+	/**
+	 * Factory method for create a new {@link Schema} object from the given {@link Source} object
+	 * and the given {@link ErrorHandler} object
+	 *
+	 * @param xsd
+	 *            the xsd {@link Source} object
+	 * @param errorHandler
+	 *            the {@link ErrorHandler} object, or null for one that throws every error
+	 * @return the new {@link Schema} object from the given {@link Source} object
+	 * @throws SAXException
+	 *             If a SAX error occurs during parsing
+	 */
+	static Schema newSchema(final Source xsd, final ErrorHandler errorHandler) throws SAXException
+	{
+		final SchemaFactory schemaFactory = SchemaFactory.newDefaultInstance();
+		schemaFactory.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "");
 		schemaFactory.setErrorHandler(errorHandler);
-
-		// get the custom xsd schema that describes
-		// the required format for my XML files.
 		return schemaFactory.newSchema(xsd);
 	}
 
@@ -83,11 +96,6 @@ public final class SchemaInitializer
 	 */
 	public static Schema newSchema(final File xsd) throws SAXException
 	{
-		// Create a new instance for an XSD-aware SchemaFactory
-		final SchemaFactory schemaFactory = SchemaFactory
-			.newInstance(HTTP_WWW_W3_ORG_2001_XML_SCHEMA);
-		// get the custom xsd schema that describes
-		// the required format for my XML files.
-		return schemaFactory.newSchema(xsd);
+		return newSchema(xsd, null);
 	}
 }

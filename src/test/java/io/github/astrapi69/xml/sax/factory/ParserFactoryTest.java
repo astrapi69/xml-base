@@ -68,7 +68,7 @@ public class ParserFactoryTest
 		saxParserFactory = ParserFactory.newSAXParserFactory(false);
 		assertNotNull(saxParserFactory);
 		assertFalse(saxParserFactory.getFeature(XMLConstants.FEATURE_SECURE_PROCESSING));
-		assertTrue(saxParserFactory.getFeature(ParserFactory.FEATURE_EXTERNAL_GENERAL_ENTITIES));
+		assertFalse(saxParserFactory.getFeature(ParserFactory.FEATURE_EXTERNAL_GENERAL_ENTITIES));
 		assertFalse(saxParserFactory.getFeature(ParserFactory.FEATURE_DISALLOW_DOCTYPE_DECL));
 
 	}

@@ -36,7 +36,8 @@ import org.xml.sax.ErrorHandler;
 import org.xml.sax.SAXException;
 
 /**
- * The class {@link ValidatorExtensions} can validate xml files
+ * The class {@link ValidatorExtensions} can validate xml files. An external DTD is not loaded, and
+ * an external entity ends the validation with a {@link SAXException}
  */
 public final class ValidatorExtensions
 {
@@ -76,7 +77,8 @@ public final class ValidatorExtensions
 	}
 
 	/**
-	 * Validate given xml schema.
+	 * Validates the given xml against the given schema. An error in the schema counts like one in
+	 * the xml, a fatal one ends with a {@link SAXException}
 	 *
 	 * @param schemaUrl
 	 *            the schema url
@@ -96,8 +98,7 @@ public final class ValidatorExtensions
 	{
 		final ValidatorHandler handler = new ValidatorHandler();
 		final DocumentBuilder builder = DocumentBuilderFactoryInitializer
-			.newDocumentBuilder(schemaUrl);
-		builder.setErrorHandler(handler);
+			.newValidatingDocumentBuilder(schemaUrl, handler);
 		builder.parse(xmlDocumentUrl);
 		return handler.isValid();
 	}

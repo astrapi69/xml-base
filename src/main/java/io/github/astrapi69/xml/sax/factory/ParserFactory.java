@@ -43,16 +43,23 @@ public final class ParserFactory
 	/** The Constant for the key of the feature to allow external general entities */
 	public static final String FEATURE_EXTERNAL_GENERAL_ENTITIES = "http://xml.org/sax/features/external-general-entities";
 
+	/** The Constant for the key of the feature to allow external parameter entities */
+	public static final String FEATURE_EXTERNAL_PARAMETER_ENTITIES = "http://xml.org/sax/features/external-parameter-entities";
+
+	/** The Constant for the key of the feature to load an external DTD */
+	public static final String FEATURE_LOAD_EXTERNAL_DTD = "http://apache.org/xml/features/nonvalidating/load-external-dtd";
+
 	private ParserFactory()
 	{
 	}
 
 	/**
 	 * Factory method for create a new {@link SAXParserFactory} with a flag for deactivate the
-	 * parser for protection from xml-bomb
+	 * parser for protection from xml-bomb. Whatever the flag, its parsers leave external entities
+	 * out and load no external DTD, unless the caller switches the validation on
 	 *
 	 * @param withoutParser
-	 *            the without parser
+	 *            if this flag is true an xml with a document type declaration is refused
 	 * @return the new {@link SAXParserFactory} object
 	 * @throws SAXNotSupportedException
 	 *             is thrown if the SAX operation not supported
@@ -65,10 +72,12 @@ public final class ParserFactory
 		throws SAXNotSupportedException, SAXNotRecognizedException, ParserConfigurationException
 	{
 		SAXParserFactory factory = SAXParserFactory.newInstance();
+		factory.setFeature(ParserFactory.FEATURE_EXTERNAL_GENERAL_ENTITIES, false);
+		factory.setFeature(ParserFactory.FEATURE_EXTERNAL_PARAMETER_ENTITIES, false);
+		factory.setFeature(ParserFactory.FEATURE_LOAD_EXTERNAL_DTD, false);
 		if (withoutParser)
 		{
 			factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-			factory.setFeature(ParserFactory.FEATURE_EXTERNAL_GENERAL_ENTITIES, false);
 			factory.setFeature(ParserFactory.FEATURE_DISALLOW_DOCTYPE_DECL, true);
 		}
 		return factory;

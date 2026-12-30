@@ -26,40 +26,29 @@ package io.github.astrapi69.xml.parser;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Objects;
 
+import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamSource;
 
 import org.w3c.dom.Document;
 import org.xml.sax.ErrorHandler;
 import org.xml.sax.SAXException;
 
+import io.github.astrapi69.xml.sax.factory.ParserFactory;
+
 /**
  * The class {@link DocumentBuilderFactoryInitializer} provides method for initialize
- * {@link DocumentBuilderFactory}, {@link DocumentBuilder} and {@link DOMSource} objects
+ * {@link DocumentBuilderFactory}, {@link DocumentBuilder} and {@link DOMSource} objects. They read
+ * with the parser of the JDK and load no external DTD and no external entity; an external entity
+ * ends the parsing with a {@link SAXException}
  */
 public final class DocumentBuilderFactoryInitializer
 {
-
-	/** The Constant DOCUMENT_BUILDER_FACTORY_KEY. */
-	private static final String DOCUMENT_BUILDER_FACTORY_KEY = "javax.xml.parsers.DocumentBuilderFactory";
-
-	/** The Constant SAX_PARSER_FACTORY_XERCES_VALUE. */
-	private static final String XERCES_SAX_PARSER_FACTORY_VALUE = "org.apache.xerces.jaxp.SAXParserFactoryImpl";
-
-	/** The Constant XALAN_TRANSFORMER_FACTORY_VALUE. */
-	private static final String XALAN_TRANSFORMER_FACTORY_VALUE = "org.apache.xalan.processor.TransformerFactoryImpl";
-
-	/** The Constant XERCES_DOCUMENT_BUILDER_FACTORY_VALUE. */
-	private static final String XERCES_DOCUMENT_BUILDER_FACTORY_VALUE = "org.apache.xerces.jaxp.DocumentBuilderFactoryImpl";
-
-	/** The Constant DOCUMENT_BUILDER_FACTORY_VALUE. */
-	private static final String DOCUMENT_BUILDER_FACTORY_VALUE = "org.apache.xerces.jaxp.DocumentBuilderFactoryImpl";
-
-	/** The Constant HTTP_WWW_W3_ORG_2001_XML_SCHEMA. */
-	private static final String HTTP_WWW_W3_ORG_2001_XML_SCHEMA = "http://www.w3.org/2001/XMLSchema";
 
 	/** The Constant SCHEMA_LANGUAGE_KEY. */
 	private static final String SCHEMA_LANGUAGE_KEY = "http://java.sun.com/xml/jaxp/properties/schemaLanguage";
@@ -72,14 +61,98 @@ public final class DocumentBuilderFactoryInitializer
 	}
 
 	/**
-	 * Factory method for create a new {@link DocumentBuilderFactory} object
+	 * Restricts the given factory to the xml it is given. A parser that does not know the
+	 * attributes of JAXP 1.5, such as Apache Xerces, refuses every document type declaration
+	 * instead, since it loads an external DTD whenever it validates
+	 *
+	 * @param factory
+	 *            the factory
+	 * @return the given factory
+	 */
+	private static DocumentBuilderFactory withoutExternalParts(final DocumentBuilderFactory factory)
+	{
+		try
+		{
+			factory.setFeature(ParserFactory.FEATURE_LOAD_EXTERNAL_DTD, false);
+			try
+			{
+				factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+				factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+			}
+			catch (final IllegalArgumentException unknownAttribute)
+			{
+				factory.setFeature(ParserFactory.FEATURE_DISALLOW_DOCTYPE_DECL, true);
+			}
+			return factory;
+		}
+		catch (final ParserConfigurationException unknownFeature)
+		{
+			throw new IllegalArgumentException("The parser " + factory.getClass().getName()
+				+ " cannot be kept from loading external parts", unknownFeature);
+		}
+	}
+
+	/**
+	 * Creates a factory whose builders validate against the given schema
+	 *
+	 * @param schema
+	 *            the path or the uri of the schema
+	 * @param errorHandler
+	 *            the {@link ErrorHandler} object for the schema, or null for one that throws every
+	 *            error
+	 * @return the document builder factory
+	 * @throws SAXException
+	 *             is thrown if the schema cannot be read
+	 */
+	private static DocumentBuilderFactory newValidatingFactory(final String schema,
+		final ErrorHandler errorHandler) throws SAXException
+	{
+		Objects.requireNonNull(schema, "schema");
+		final DocumentBuilderFactory factory = withoutExternalParts(
+			DocumentBuilderFactory.newDefaultNSInstance());
+		factory.setSchema(SchemaInitializer.newSchema(new StreamSource(schema), errorHandler));
+		return factory;
+	}
+
+	/**
+	 * Factory method for create a new {@link DocumentBuilder} object that validates against the
+	 * given schema and reports the errors of both to the given {@link ErrorHandler} object
+	 *
+	 * @param schema
+	 *            the path or the uri of the schema
+	 * @param errorHandler
+	 *            the {@link ErrorHandler} object
+	 * @return the new {@link DocumentBuilder} object
+	 * @throws SAXException
+	 *             is thrown if the schema has a fatal error or the {@link ErrorHandler} object
+	 *             throws
+	 * @throws ParserConfigurationException
+	 *             if a DocumentBuilder cannot be created which satisfies the configuration
+	 *             requested.
+	 */
+	static DocumentBuilder newValidatingDocumentBuilder(final String schema,
+		final ErrorHandler errorHandler) throws SAXException, ParserConfigurationException
+	{
+		final DocumentBuilder builder = newValidatingFactory(schema, errorHandler)
+			.newDocumentBuilder();
+		builder.setErrorHandler(errorHandler);
+		return builder;
+	}
+
+	/**
+	 * Factory method for create a new {@link DocumentBuilderFactory} object. If the parser of the
+	 * JDK is to validate against a given W3C XML schema, the factory is the one of
+	 * {@link #newDocumentBuilderFactory(String)}; without a schema an xml that names one is
+	 * refused, and so is an xml with an external DTD if the parser validates. A parser that does
+	 * not know the attributes of JAXP 1.5, such as Apache Xerces, refuses an xml with a document
+	 * type declaration, and loads the schemas an xml names if it is given a schema language
 	 *
 	 * @param schema
 	 *            the schema
 	 * @param schemaLanguage
 	 *            the schema language
 	 * @param documentBuilderFactoryName
-	 *            the name of the document builder factory
+	 *            the class name of the document builder factory, or null for the one of the JDK
 	 * @param namespaceAwareness
 	 *            the flag if the namespace should be aware
 	 * @param factoryValidating
@@ -90,11 +163,17 @@ public final class DocumentBuilderFactoryInitializer
 		final String schemaLanguage, final String documentBuilderFactoryName,
 		boolean namespaceAwareness, boolean factoryValidating)
 	{
-		if (documentBuilderFactoryName != null)
+		if (documentBuilderFactoryName == null && factoryValidating && schema != null
+			&& XMLConstants.W3C_XML_SCHEMA_NS_URI.equals(schemaLanguage))
 		{
-			System.setProperty(DOCUMENT_BUILDER_FACTORY_KEY, documentBuilderFactoryName);
+			final DocumentBuilderFactory validatingFactory = newDocumentBuilderFactory(schema);
+			validatingFactory.setNamespaceAware(namespaceAwareness);
+			return validatingFactory;
 		}
-		final DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+		final DocumentBuilderFactory factory = withoutExternalParts(
+			documentBuilderFactoryName != null
+				? DocumentBuilderFactory.newInstance(documentBuilderFactoryName, null)
+				: DocumentBuilderFactory.newDefaultInstance());
 		factory.setNamespaceAware(namespaceAwareness);
 		factory.setValidating(factoryValidating);
 
@@ -110,27 +189,43 @@ public final class DocumentBuilderFactoryInitializer
 	}
 
 	/**
-	 * Factory method for create a new {@link DocumentBuilderFactory} object
+	 * Factory method for create a new {@link DocumentBuilderFactory} object whose builders validate
+	 * against the given schema. The schema is read at once. The schemas it includes or imports are
+	 * loaded, those an xml names are ignored. {@link DocumentBuilderFactory#isValidating()} of the
+	 * factory is false, since it stands for a validation against a DTD
 	 *
 	 * @param schema
-	 *            the schema
+	 *            the path or the uri of the schema
 	 * @return the document builder factory
+	 * @throws IllegalArgumentException
+	 *             is thrown if the schema cannot be read
 	 */
 	public static DocumentBuilderFactory newDocumentBuilderFactory(final String schema)
 	{
-		return newDocumentBuilderFactory(schema, HTTP_WWW_W3_ORG_2001_XML_SCHEMA,
-			DOCUMENT_BUILDER_FACTORY_VALUE, true, true);
+		try
+		{
+			return newValidatingFactory(schema, null);
+		}
+		catch (final SAXException exception)
+		{
+			throw new IllegalArgumentException("The schema " + schema + " cannot be read",
+				exception);
+		}
 	}
 
 	/**
-	 * Factory method for create a new {@link DocumentBuilder} object
+	 * Factory method for create a new {@link DocumentBuilder} object that validates against the
+	 * given schema
 	 *
 	 * @param schema
-	 *            the schema
+	 *            the path or the uri of the schema
 	 * @return the new {@link DocumentBuilder} object
 	 * @throws ParserConfigurationException
 	 *             if a DocumentBuilder cannot be created which satisfies the configuration
 	 *             requested.
+	 * @throws IllegalArgumentException
+	 *             is thrown if the schema cannot be read
+	 * @see #newDocumentBuilderFactory(String)
 	 */
 	public static DocumentBuilder newDocumentBuilder(final String schema)
 		throws ParserConfigurationException
@@ -166,12 +261,8 @@ public final class DocumentBuilderFactoryInitializer
 	public static DocumentBuilder newDocumentBuilder(boolean namespaceAware)
 		throws ParserConfigurationException
 	{
-		final DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
-		if (namespaceAware)
-		{
-			documentBuilderFactory.setNamespaceAware(true);
-		}
-		return documentBuilderFactory.newDocumentBuilder();
+		return newDocumentBuilderFactory(null, null, null, namespaceAware, false)
+			.newDocumentBuilder();
 	}
 
 	/**
