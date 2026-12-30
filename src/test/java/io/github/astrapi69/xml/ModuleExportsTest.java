@@ -46,7 +46,7 @@ public class ModuleExportsTest
 {
 
 	@Test
-	public void theModuleExportsItsPackages_exceptNodeAndTag() throws Exception
+	public void theModuleExportsAllItsPackages() throws Exception
 	{
 		final Path classes = Path
 			.of(NodeType.class.getProtectionDomain().getCodeSource().getLocation().toURI());
@@ -66,8 +66,6 @@ public class ModuleExportsTest
 				.map(ModuleDescriptor.Exports::source)
 				.collect(Collectors.toCollection(TreeSet::new));
 		}
-		packages.remove("io.github.astrapi69.xml.node");
-		packages.remove("io.github.astrapi69.xml.tag");
 		assertEquals(packages, exports);
 	}
 
