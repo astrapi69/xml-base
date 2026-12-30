@@ -70,7 +70,7 @@ public class NodeTypeTest
 	public void getNodeType_ofANode() throws Exception
 	{
 		final Document document = DocumentFactory.newDocument();
-		assertEquals(NodeType.ATTRIBUTE_NODE, NodeType.getNodeType(document.createElement("a")));
+		assertEquals(NodeType.ELEMENT_NODE, NodeType.getNodeType(document.createElement("a")));
 		assertEquals(NodeType.TEXT_NODE, NodeType.getNodeType(document.createTextNode("a")));
 		assertEquals(NodeType.DOCUMENT_NODE, NodeType.getNodeType(document));
 	}
