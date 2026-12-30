@@ -97,22 +97,30 @@ public enum NodeType
 	}
 
 	/**
-	 * Gets the node type from the given short value.
+	 * Gets the node type from the given short value, which is one of the constants of {@link Node}.
 	 *
 	 * @param value
 	 *            the short value.
-	 * @return the node type
+	 * @return the node type, or {@link #UNDEFINED} if the value is none of the constants
 	 */
 	public static NodeType getNodeType(final short value)
 	{
-		for (final NodeType current : values())
+		return switch (value)
 		{
-			if (current.ordinal() + 1 == value)
-			{
-				return current;
-			}
-		}
-		return UNDEFINED;
+			case Node.ATTRIBUTE_NODE -> ATTRIBUTE_NODE;
+			case Node.CDATA_SECTION_NODE -> CDATA_SECTION_NODE;
+			case Node.COMMENT_NODE -> COMMENT_NODE;
+			case Node.DOCUMENT_FRAGMENT_NODE -> DOCUMENT_FRAGMENT_NODE;
+			case Node.DOCUMENT_NODE -> DOCUMENT_NODE;
+			case Node.DOCUMENT_TYPE_NODE -> DOCUMENT_TYPE_NODE;
+			case Node.ELEMENT_NODE -> ELEMENT_NODE;
+			case Node.ENTITY_NODE -> ENTITY_NODE;
+			case Node.ENTITY_REFERENCE_NODE -> ENTITY_REFERENCE_NODE;
+			case Node.NOTATION_NODE -> NOTATION_NODE;
+			case Node.PROCESSING_INSTRUCTION_NODE -> PROCESSING_INSTRUCTION_NODE;
+			case Node.TEXT_NODE -> TEXT_NODE;
+			default -> UNDEFINED;
+		};
 	}
 
 }
