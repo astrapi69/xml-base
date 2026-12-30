@@ -25,7 +25,7 @@
 package io.github.astrapi69.xml.parser;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -73,9 +73,9 @@ public class DocumentToFileTest
 
 	@Test
 	@EnabledOnOs(OS.LINUX)
-	void toFile_leavesTheFileOpen() throws Exception
+	void toFile_closesTheFile() throws Exception
 	{
-		assertTrue(isOpen(written()));
+		assertFalse(isOpen(written()));
 	}
 
 	@Test

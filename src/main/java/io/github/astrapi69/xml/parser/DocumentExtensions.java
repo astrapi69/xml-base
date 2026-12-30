@@ -29,6 +29,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -102,8 +103,8 @@ public final class DocumentExtensions
 	}
 
 	/**
-	 * This method creates transfers the given {@link Document} object to the given {@link File}
-	 * object
+	 * This method transfers the given {@link Document} object to the given {@link File} object, in
+	 * UTF-8
 	 *
 	 * @param document
 	 *            the {@link Document} object
@@ -131,9 +132,10 @@ public final class DocumentExtensions
 		Transformer transformer = TransformerFactoryInitializer.newTransformer(attributes,
 			outputProperties);
 		DOMSource domSource = DocumentBuilderFactoryInitializer.newDOMSource(document);
-		Writer writer = new FileWriter(xmlFile);
-		StreamResult streamResult = new StreamResult(writer);
-		transformer.transform(domSource, streamResult);
+		try (Writer writer = new FileWriter(xmlFile, StandardCharsets.UTF_8))
+		{
+			transformer.transform(domSource, new StreamResult(writer));
+		}
 	}
 
 	/**
