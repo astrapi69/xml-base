@@ -42,7 +42,8 @@ import io.github.astrapi69.xml.parser.DocumentFactory;
 
 /**
  * The class {@link XPathExtensions} provides methods for resolve NodeList from given xml files or
- * xml strings
+ * xml strings. They load no external DTD and no external entity; an external entity ends the
+ * parsing with a {@link SAXException}
  */
 public final class XPathExtensions
 {

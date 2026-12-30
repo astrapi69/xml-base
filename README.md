@@ -25,6 +25,35 @@ Github <a class="github-button" href="https://github.com/astrapi69/xml-base" dat
 > If you love this project
 > [![Donation](https://img.shields.io/badge/donate-❤-ff2244.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GVBTWLRAZ7HB8)
 
+## External DTDs and entities
+
+Since 3.0 the parsers and transformers of xml-base read the xml they are given and load no external DTD and no external
+entity.
+
+- An external entity ends the call with an exception, a `SAXException` or a `TransformerException`.
+- `DocumentFactory`, `DocumentBuilderFactoryInitializer`, `XPathExtensions` and `ValidatorExtensions` do not load an
+  external DTD and read the xml without it. What only this DTD declares, such as an entity or a default attribute, is
+  missing from the result. A factory that validates against the DTD (`factoryValidating` without a schema) refuses such
+  an xml.
+- A transformer from a `newTransformer` method of `TransformerFactoryInitializer`, and with it `DOMResultFactory`,
+  refuses an xml with an external DTD with a `TransformerException`. Whoever creates a transformer from
+  `newTransformerFactory` directly gives it an xml that is already read, for example from
+  `DocumentBuilderFactoryInitializer.newDOMSource(File)`.
+- A parser of `ParserFactory` leaves external DTDs and external entities out.
+- A schema that refers to an external DTD or an external entity is refused. The schemas it includes or imports are loaded
+  as before; a schema that an xml names with `xsi:schemaLocation` is ignored when a schema is given.
+- What a stylesheet loads itself, with `xsl:include`, `xsl:import`, `document()` or an `xml-stylesheet` instruction, is
+  loaded as before.
+- Whoever needs external parts creates the parser with the JDK and allows them there, or gives
+  `TransformerFactoryInitializer.newTransformer(Map)` the attribute `XMLConstants.ACCESS_EXTERNAL_DTD`.
+
+`DocumentBuilderFactoryInitializer` and `SchemaInitializer` use the parser and the schema factory of the JDK, need no
+Apache Xerces for a schema any more, and do not set the system property `javax.xml.parsers.DocumentBuilderFactory`.
+`newDocumentBuilderFactory(String)` reads the schema at once and throws an `IllegalArgumentException` if it cannot. A
+caller can still name another parser. One that does not know the attributes of JAXP 1.5, such as Apache Xerces, refuses an
+xml with a document type declaration. A `TransformerFactory` on the class path that does not know them, such as Apache
+Xalan, ends with an `IllegalArgumentException`.
+
 ## Running on JDK 25
 
 xml-base 3.0 needs JDK 25 or later; version 2 ran on JDK 17 and later.

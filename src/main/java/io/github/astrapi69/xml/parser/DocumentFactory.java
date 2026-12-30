@@ -36,7 +36,8 @@ import org.xml.sax.SAXException;
 
 /**
  * The factory class {@link DocumentFactory} provides factory methods for creating {@link Document}
- * objects
+ * objects. They load no external DTD and no external entity; an external entity ends the parsing
+ * with a {@link SAXException}
  */
 public final class DocumentFactory
 {

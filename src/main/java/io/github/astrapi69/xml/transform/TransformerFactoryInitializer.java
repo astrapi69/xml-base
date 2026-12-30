@@ -27,6 +27,7 @@ package io.github.astrapi69.xml.transform;
 import java.io.File;
 import java.util.Map;
 
+import javax.xml.XMLConstants;
 import javax.xml.transform.Source;
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerConfigurationException;
@@ -35,7 +36,9 @@ import javax.xml.transform.stream.StreamSource;
 
 /**
  * The class {@link TransformerFactoryInitializer} provides method for initialize
- * {@link TransformerFactory} and {@link Transformer} objects
+ * {@link TransformerFactory} and {@link Transformer} objects. The {@link Transformer} objects load
+ * no external DTD and no external entity, neither for an xml nor for a stylesheet; an xml that
+ * comes as a stream or a file is read with the parser of the JDK
  */
 public final class TransformerFactoryInitializer
 {
@@ -44,22 +47,36 @@ public final class TransformerFactoryInitializer
 	}
 
 	/**
-	 * Factory method for create a new {@link TransformerFactory} object
+	 * Factory method for create a new {@link TransformerFactory} object. A stylesheet that refers
+	 * to an external DTD or an external entity is refused; what a stylesheet loads itself, with
+	 * <code>xsl:include</code>, <code>xsl:import</code>, <code>document()</code> or an
+	 * <code>xml-stylesheet</code> instruction, is loaded. The <code>newTransformer</code> methods
+	 * of this class refuse such an xml too. Whoever creates a {@link Transformer} from the factory
+	 * directly gives it an xml that is already read, for example from
+	 * {@link io.github.astrapi69.xml.parser.DocumentBuilderFactoryInitializer#newDOMSource(File)}
 	 *
 	 * @return the new {@link TransformerFactory} object
+	 * @throws IllegalArgumentException
+	 *             is thrown if the implementation on the classpath does not know the attribute
+	 *             {@link XMLConstants#ACCESS_EXTERNAL_DTD}
 	 */
 	public static TransformerFactory newTransformerFactory()
 	{
-		return TransformerFactory.newInstance();
+		final TransformerFactory transformerFactory = TransformerFactory.newInstance();
+		transformerFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+		return transformerFactory;
 	}
 
 	/**
-	 * Factory method for create a new {@link TransformerFactory} object with the given attributes
+	 * Factory method for create a new {@link TransformerFactory} object with the given attributes.
+	 * They are set last, so {@link XMLConstants#ACCESS_EXTERNAL_DTD} among them decides which
+	 * external parts are loaded
 	 *
 	 * @param attributes
 	 *            the attributes for the {@link TransformerFactory} object
 	 *
 	 * @return the new {@link TransformerFactory} object
+	 * @see #newTransformerFactory()
 	 */
 	public static TransformerFactory newTransformerFactory(final Map<String, Object> attributes)
 	{
@@ -74,6 +91,15 @@ public final class TransformerFactoryInitializer
 		return transformerFactory;
 	}
 
+	private static Transformer withOwnReader(final Transformer transformer,
+		final Map<String, Object> attributes)
+	{
+		return new OwnReaderTransformer(transformer,
+			attributes == null
+				? ""
+				: attributes.getOrDefault(XMLConstants.ACCESS_EXTERNAL_DTD, ""));
+	}
+
 	/**
 	 * Factory method for create a new {@link Transformer} object
 	 *
@@ -84,7 +110,7 @@ public final class TransformerFactoryInitializer
 	 */
 	public static Transformer newTransformer() throws TransformerConfigurationException
 	{
-		return newTransformerFactory().newTransformer();
+		return newTransformer((Map<String, Object>)null);
 	}
 
 	/**
@@ -100,7 +126,7 @@ public final class TransformerFactoryInitializer
 	public static Transformer newTransformer(final Map<String, Object> attributes)
 		throws TransformerConfigurationException
 	{
-		return newTransformerFactory(attributes).newTransformer();
+		return withOwnReader(newTransformerFactory(attributes).newTransformer(), attributes);
 	}
 
 	/**
@@ -118,7 +144,7 @@ public final class TransformerFactoryInitializer
 	public static Transformer newTransformer(final Map<String, Object> attributes,
 		final Map<String, String> outputProperties) throws TransformerConfigurationException
 	{
-		Transformer transformer = newTransformerFactory(attributes).newTransformer();
+		Transformer transformer = newTransformer(attributes);
 		for (Map.Entry<String, String> entry : outputProperties.entrySet())
 		{
 			transformer.setOutputProperty(entry.getKey(), entry.getValue());
@@ -157,7 +183,7 @@ public final class TransformerFactoryInitializer
 	public static Transformer newTransformer(final Source xsltSource)
 		throws TransformerConfigurationException
 	{
-		return newTransformerFactory().newTransformer(xsltSource);
+		return withOwnReader(newTransformerFactory().newTransformer(xsltSource), null);
 	}
 
 	/**
