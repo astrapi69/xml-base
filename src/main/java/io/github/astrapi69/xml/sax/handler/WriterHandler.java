@@ -34,7 +34,8 @@ import org.xml.sax.helpers.DefaultHandler;
 import io.github.astrapi69.throwable.RuntimeExceptionDecorator;
 
 /**
- * The abstract class {@link WriterHandler}.
+ * The abstract class {@link WriterHandler} writes the elements, the attributes and the text of an
+ * xml. Text and attribute values are escaped, so what is written holds the same text
  */
 public abstract class WriterHandler extends DefaultHandler
 {
@@ -144,7 +145,7 @@ public abstract class WriterHandler extends DefaultHandler
 			{
 				String attributeName = getName(attributes.getLocalName(i), attributes.getQName(i));
 				write(" ");
-				write(attributeName + "=\"" + attributes.getValue(i) + "\"");
+				write(attributeName + "=\"" + escapeAttribute(attributes.getValue(i)) + "\"");
 			}
 		}
 		write(">");
@@ -172,9 +173,45 @@ public abstract class WriterHandler extends DefaultHandler
 		{
 			return;
 		}
-		final String string = stringBuilder.toString().trim();
-		write(string);
+		write(escape(toText(stringBuilder.toString().trim())));
 		stringBuilder = null;
+	}
+
+	/**
+	 * Gets the text to write for the given text of the xml, before it is escaped
+	 *
+	 * @param text
+	 *            the text of the xml
+	 * @return the text to write, by default the given one
+	 */
+	protected String toText(final String text)
+	{
+		return text;
+	}
+
+	/**
+	 * Escapes the given text for the content of an element
+	 *
+	 * @param text
+	 *            the text
+	 * @return the escaped text
+	 */
+	private static String escape(final String text)
+	{
+		return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\r",
+			"&#13;");
+	}
+
+	/**
+	 * Escapes the given value for an attribute in double quotes
+	 *
+	 * @param value
+	 *            the value
+	 * @return the escaped value
+	 */
+	private static String escapeAttribute(final String value)
+	{
+		return escape(value).replace("\"", "&quot;").replace("\t", "&#9;").replace("\n", "&#10;");
 	}
 
 	/**

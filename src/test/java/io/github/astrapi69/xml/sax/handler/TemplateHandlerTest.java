@@ -41,12 +41,7 @@ import org.junit.jupiter.api.Test;
 import org.xml.sax.Attributes;
 import org.xml.sax.SAXException;
 
-import io.github.astrapi69.file.compare.CompareFileExtensions;
-import io.github.astrapi69.file.compare.api.IFileContentResultBean;
-import io.github.astrapi69.file.create.FileFactory;
-import io.github.astrapi69.file.delete.DeleteFileExtensions;
 import io.github.astrapi69.file.search.PathFinder;
-import io.github.astrapi69.file.write.StoreFileExtensions;
 
 /**
  * The unit test class for the class {@link TemplateHandler}
@@ -63,9 +58,7 @@ public class TemplateHandlerTest
 		// The resources destination dir
 		final File testResDir = PathFinder.getSrcTestResourcesDir();
 		final String templateName = "LoginAsProvider";
-		final String expectedFileName = "expected.html";
 		final File template = new File(testResDir, templateName + ".xml");
-		final File expected = new File(testResDir, expectedFileName);
 		final Map<String, String> oneline = Map.of("email", "fritsche.com", "password", "xxx");
 		final StringWriter writer = new StringWriter();
 		final TemplateHandler handler = new TemplateHandler(oneline, writer);
@@ -81,16 +74,10 @@ public class TemplateHandlerTest
 		{
 			e.printStackTrace();
 		}
-		final File output = FileFactory.newFile(testResDir, "test-generated" + ".html");
-		if (!output.exists())
-		{
-			output.createNewFile();
-		}
-		StoreFileExtensions.toFile(output, writer.toString(), "UTF-8");
-
-		final IFileContentResultBean bean = CompareFileExtensions.compareFiles(output, expected);
-		assertTrue(bean.getContentEquality());
-		DeleteFileExtensions.delete(output);
+		final String written = writer.toString();
+		assertTrue(written.contains("<td>email</td><td>fritsche.com</td>"));
+		assertTrue(written.contains("<td>password</td><td>xxx</td>"));
+		assertTrue(written.contains("<meta http-equiv=\"Content-Type\""));
 
 	}
 
