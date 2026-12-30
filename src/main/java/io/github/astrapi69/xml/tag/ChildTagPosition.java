@@ -32,25 +32,51 @@ import java.io.Serializable;
 public class ChildTagPosition implements Serializable
 {
 
+	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = 1L;
+	/** The child tag. */
 	private Tag child;
+	/** The position of the child tag in the content of its parent. */
 	private Integer position;
 
+	/**
+	 * Creates a new {@link ChildTagPosition} object without any values
+	 */
 	public ChildTagPosition()
 	{
 	}
 
+	/**
+	 * Creates a new {@link ChildTagPosition} object with the given values
+	 *
+	 * @param child
+	 *            the child tag
+	 * @param position
+	 *            the position of the child tag in the content of its parent
+	 */
 	public ChildTagPosition(Tag child, Integer position)
 	{
 		this.child = child;
 		this.position = position;
 	}
 
+	/**
+	 * Creates a new builder for {@link ChildTagPosition} objects
+	 *
+	 * @return the new builder
+	 */
 	public static ChildTagPositionBuilder builder()
 	{
 		return new ChildTagPositionBuilder();
 	}
 
+	/**
+	 * Checks if the given object can be equal to this object, so that a subclass can refuse it
+	 *
+	 * @param other
+	 *            the other object
+	 * @return true, if the given object can be equal to this object
+	 */
 	protected boolean canEqual(final Object other)
 	{
 		return other instanceof ChildTagPosition;
@@ -77,22 +103,46 @@ public class ChildTagPosition implements Serializable
 		return true;
 	}
 
+	/**
+	 * Gets the child tag
+	 *
+	 * @return the child tag
+	 */
 	public Tag getChild()
 	{
 		return this.child;
 	}
 
+	/**
+	 * Sets the child tag
+	 *
+	 * @param child
+	 *            the child tag
+	 * @return this object
+	 */
 	public ChildTagPosition setChild(Tag child)
 	{
 		this.child = child;
 		return this;
 	}
 
+	/**
+	 * Gets the position of the child tag in the content of its parent
+	 *
+	 * @return the position of the child tag in the content of its parent
+	 */
 	public Integer getPosition()
 	{
 		return this.position;
 	}
 
+	/**
+	 * Sets the position of the child tag in the content of its parent
+	 *
+	 * @param position
+	 *            the position of the child tag in the content of its parent
+	 * @return this object
+	 */
 	public ChildTagPosition setPosition(Integer position)
 	{
 		this.position = position;
@@ -111,6 +161,11 @@ public class ChildTagPosition implements Serializable
 		return result;
 	}
 
+	/**
+	 * Creates a new builder with the values of this object
+	 *
+	 * @return the new builder
+	 */
 	public ChildTagPositionBuilder toBuilder()
 	{
 		return new ChildTagPositionBuilder().child(this.child).position(this.position);
@@ -123,6 +178,9 @@ public class ChildTagPosition implements Serializable
 			+ ")";
 	}
 
+	/**
+	 * The builder for {@link ChildTagPosition} objects
+	 */
 	public static class ChildTagPositionBuilder
 	{
 		private Tag child;
@@ -132,17 +190,36 @@ public class ChildTagPosition implements Serializable
 		{
 		}
 
+		/**
+		 * Creates a new {@link ChildTagPosition} object with the values of this builder
+		 *
+		 * @return the new object
+		 */
 		public ChildTagPosition build()
 		{
 			return new ChildTagPosition(child, position);
 		}
 
+		/**
+		 * Sets the child tag
+		 *
+		 * @param child
+		 *            the child tag
+		 * @return this builder
+		 */
 		public ChildTagPositionBuilder child(Tag child)
 		{
 			this.child = child;
 			return this;
 		}
 
+		/**
+		 * Sets the position of the child tag in the content of its parent
+		 *
+		 * @param position
+		 *            the position of the child tag in the content of its parent
+		 * @return this builder
+		 */
 		public ChildTagPositionBuilder position(Integer position)
 		{
 			this.position = position;

@@ -67,6 +67,10 @@ public final class DocumentBuilderFactoryInitializer
 	/** The Constant SCHEMA_SOURCE_KEY. */
 	private static final String SCHEMA_SOURCE_KEY = "http://java.sun.com/xml/jaxp/properties/schemaSource";
 
+	private DocumentBuilderFactoryInitializer()
+	{
+	}
+
 	/**
 	 * Factory method for create a new {@link DocumentBuilderFactory} object
 	 *
@@ -123,6 +127,7 @@ public final class DocumentBuilderFactoryInitializer
 	 *
 	 * @param schema
 	 *            the schema
+	 * @return the new {@link DocumentBuilder} object
 	 * @throws ParserConfigurationException
 	 *             if a DocumentBuilder cannot be created which satisfies the configuration
 	 *             requested.
@@ -138,6 +143,7 @@ public final class DocumentBuilderFactoryInitializer
 	/**
 	 * Factory method for create a new {@link DocumentBuilder} object
 	 *
+	 * @return the new {@link DocumentBuilder} object
 	 * @throws ParserConfigurationException
 	 *             if a DocumentBuilder cannot be created which satisfies the configuration
 	 *             requested.
@@ -152,6 +158,7 @@ public final class DocumentBuilderFactoryInitializer
 	 *
 	 * @param namespaceAware
 	 *            the flag if the namespace should be considered
+	 * @return the new {@link DocumentBuilder} object
 	 * @throws ParserConfigurationException
 	 *             if a DocumentBuilder cannot be created which satisfies the configuration
 	 *             requested.

@@ -49,6 +49,10 @@ import io.github.astrapi69.xml.transform.TransformerFactoryInitializer;
 public final class DocumentExtensions
 {
 
+	private DocumentExtensions()
+	{
+	}
+
 	/**
 	 * This method creates a new {@link String} object from the given {@link Document} object
 	 *
@@ -107,6 +111,8 @@ public final class DocumentExtensions
 	 *            the xml {@link File} object
 	 * @throws TransformerException
 	 *             is thrown if an error occurred with during the transformation process
+	 * @throws IOException
+	 *             is thrown if the file cannot be written
 	 */
 	public static void toFile(Document document, File xmlFile)
 		throws TransformerException, IOException

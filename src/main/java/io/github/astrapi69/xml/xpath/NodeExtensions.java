@@ -46,8 +46,12 @@ import io.github.astrapi69.xml.transform.TransformerFactoryInitializer;
 /**
  * The class {@link NodeExtensions} provides methods for convert Node objects to string objects
  */
-public class NodeExtensions
+public final class NodeExtensions
 {
+
+	private NodeExtensions()
+	{
+	}
 
 	/**
 	 * Gets a list with the text content from the given {@link Node} object and the given xpath

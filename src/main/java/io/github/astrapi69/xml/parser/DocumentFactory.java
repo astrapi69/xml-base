@@ -41,6 +41,10 @@ import org.xml.sax.SAXException;
 public final class DocumentFactory
 {
 
+	private DocumentFactory()
+	{
+	}
+
 	/**
 	 * Factory method for create a new {@link Document} object from the given xml {@link File}
 	 * object

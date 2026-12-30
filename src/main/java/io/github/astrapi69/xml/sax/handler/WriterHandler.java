@@ -97,6 +97,11 @@ public abstract class WriterHandler extends DefaultHandler
 		write("</" + getName(simpleName, qualifiedName) + ">");
 	}
 
+	/**
+	 * Gets the {@link Writer}
+	 *
+	 * @return the {@link Writer}
+	 */
 	public Writer getWriter()
 	{
 		return writer;
@@ -172,6 +177,15 @@ public abstract class WriterHandler extends DefaultHandler
 		stringBuilder = null;
 	}
 
+	/**
+	 * Gets the default name, or the alternative name if the default name is empty
+	 *
+	 * @param defaultName
+	 *            the default name
+	 * @param alternativeName
+	 *            the alternative name
+	 * @return the default name, or the alternative name if the default name is empty
+	 */
 	public String getName(String defaultName, String alternativeName)
 	{
 		if ("".equals(defaultName))

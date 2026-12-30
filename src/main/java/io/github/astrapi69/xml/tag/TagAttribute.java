@@ -28,6 +28,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+/**
+ * The class {@link TagAttribute} represents an attribute of a tag, which can have several values
+ */
 public class TagAttribute
 {
 
@@ -42,10 +45,23 @@ public class TagAttribute
 		onInitializerBlock();
 	}
 
+	/**
+	 * Creates a new {@link TagAttribute} object without any values
+	 */
 	public TagAttribute()
 	{
 	}
 
+	/**
+	 * Creates a new {@link TagAttribute} object with the given values
+	 *
+	 * @param delimiter
+	 *            the delimiter between the values
+	 * @param name
+	 *            the name of the attribute
+	 * @param values
+	 *            the values of the attribute
+	 */
 	public TagAttribute(String delimiter, String name, List<String> values)
 	{
 		this.delimiter = delimiter;
@@ -53,11 +69,23 @@ public class TagAttribute
 		this.values = values;
 	}
 
+	/**
+	 * Creates a new builder for {@link TagAttribute} objects
+	 *
+	 * @return the new builder
+	 */
 	public static TagAttributeBuilder builder()
 	{
 		return new TagAttributeBuilder();
 	}
 
+	/**
+	 * Checks if the given object can be equal to this object, so that a subclass can refuse it
+	 *
+	 * @param other
+	 *            the other object
+	 * @return true, if the given object can be equal to this object
+	 */
 	protected boolean canEqual(final Object other)
 	{
 		return other instanceof TagAttribute;
@@ -90,33 +118,69 @@ public class TagAttribute
 		return true;
 	}
 
+	/**
+	 * Gets the delimiter between the values
+	 *
+	 * @return the delimiter between the values
+	 */
 	public String getDelimiter()
 	{
 		return this.delimiter;
 	}
 
+	/**
+	 * Sets the delimiter between the values
+	 *
+	 * @param delimiter
+	 *            the delimiter between the values
+	 * @return this object
+	 */
 	public TagAttribute setDelimiter(String delimiter)
 	{
 		this.delimiter = delimiter;
 		return this;
 	}
 
+	/**
+	 * Gets the name
+	 *
+	 * @return the name
+	 */
 	public String getName()
 	{
 		return this.name;
 	}
 
+	/**
+	 * Sets the name
+	 *
+	 * @param name
+	 *            the name of the attribute
+	 * @return this object
+	 */
 	public TagAttribute setName(String name)
 	{
 		this.name = name;
 		return this;
 	}
 
+	/**
+	 * Gets the values of the attribute
+	 *
+	 * @return the values of the attribute
+	 */
 	public List<String> getValues()
 	{
 		return this.values;
 	}
 
+	/**
+	 * Sets the values of the attribute
+	 *
+	 * @param values
+	 *            the values of the attribute
+	 * @return this object
+	 */
 	public TagAttribute setValues(List<String> values)
 	{
 		this.values = values;
@@ -137,15 +201,31 @@ public class TagAttribute
 		return result;
 	}
 
+	/**
+	 * Joins the values of this attribute with the delimiter
+	 *
+	 * @return the joined values
+	 */
 	public String joinValues()
 	{
 		return String.join(delimiter, values);
 	}
 
+	/**
+	 * Is called from the initializer block, a subclass can override it
+	 *
+	 * @param objects
+	 *            not used
+	 */
 	protected void onInitializerBlock(Object... objects)
 	{
 	}
 
+	/**
+	 * Creates a new builder with the values of this object
+	 *
+	 * @return the new builder
+	 */
 	public TagAttributeBuilder toBuilder()
 	{
 		return new TagAttributeBuilder().delimiter(this.delimiter).name(this.name)
@@ -159,6 +239,9 @@ public class TagAttribute
 			+ ", values=" + this.getValues() + ")";
 	}
 
+	/**
+	 * The builder for {@link TagAttribute} objects
+	 */
 	public static class TagAttributeBuilder
 	{
 		private String delimiter;
@@ -169,6 +252,11 @@ public class TagAttribute
 		{
 		}
 
+		/**
+		 * Creates a new {@link TagAttribute} object with the values of this builder
+		 *
+		 * @return the new object
+		 */
 		public TagAttribute build()
 		{
 			List<String> values;
@@ -188,6 +276,11 @@ public class TagAttribute
 			return new TagAttribute(delimiter, name, values);
 		}
 
+		/**
+		 * Removes all values from this builder
+		 *
+		 * @return this builder
+		 */
 		public TagAttributeBuilder clearValues()
 		{
 			if (this.values != null)
@@ -195,12 +288,26 @@ public class TagAttribute
 			return this;
 		}
 
+		/**
+		 * Sets the delimiter between the values
+		 *
+		 * @param delimiter
+		 *            the delimiter between the values
+		 * @return this builder
+		 */
 		public TagAttributeBuilder delimiter(String delimiter)
 		{
 			this.delimiter = delimiter;
 			return this;
 		}
 
+		/**
+		 * Sets the name
+		 *
+		 * @param name
+		 *            the name of the attribute
+		 * @return this builder
+		 */
 		public TagAttributeBuilder name(String name)
 		{
 			this.name = name;
@@ -214,6 +321,13 @@ public class TagAttribute
 				+ this.name + ", values=" + this.values + ")";
 		}
 
+		/**
+		 * Adds the given value
+		 *
+		 * @param value
+		 *            the value to add
+		 * @return this builder
+		 */
 		public TagAttributeBuilder value(String value)
 		{
 			if (this.values == null)
@@ -222,6 +336,13 @@ public class TagAttribute
 			return this;
 		}
 
+		/**
+		 * Adds the given values
+		 *
+		 * @param values
+		 *            the values of the attribute
+		 * @return this builder
+		 */
 		public TagAttributeBuilder values(Collection<? extends String> values)
 		{
 			if (this.values == null)

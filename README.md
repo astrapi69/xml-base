@@ -25,6 +25,10 @@ Github <a class="github-button" href="https://github.com/astrapi69/xml-base" dat
 > If you love this project
 > [![Donation](https://img.shields.io/badge/donate-❤-ff2244.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GVBTWLRAZ7HB8)
 
+## Running on JDK 25
+
+xml-base 3.0 needs JDK 25 or later; version 2 ran on JDK 17 and later.
+
 ## Note
 
 No animals were harmed in the making of this library.

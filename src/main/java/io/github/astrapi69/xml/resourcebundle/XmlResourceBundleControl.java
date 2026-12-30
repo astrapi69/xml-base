@@ -43,6 +43,13 @@ public class XmlResourceBundleControl extends ResourceBundle.Control
 	private static final String XML = "xml";
 
 	/**
+	 * Creates a new {@link XmlResourceBundleControl} object
+	 */
+	public XmlResourceBundleControl()
+	{
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	@Override

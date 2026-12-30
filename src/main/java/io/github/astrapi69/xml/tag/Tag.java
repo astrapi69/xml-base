@@ -53,10 +53,27 @@ public class Tag implements Serializable
 	/** The name of the tag. */
 	private String name;
 
+	/**
+	 * Creates a new {@link Tag} object without any values
+	 */
 	public Tag()
 	{
 	}
 
+	/**
+	 * Creates a new {@link Tag} object with the given values
+	 *
+	 * @param attributes
+	 *            the attributes of the tag
+	 * @param childTagPositions
+	 *            the children of the tag with their positions
+	 * @param content
+	 *            the content of the tag
+	 * @param endTag
+	 *            the flag that signals if the tag has an end tag
+	 * @param name
+	 *            the name
+	 */
 	public Tag(Map<String, String> attributes, List<ChildTagPosition> childTagPositions,
 		String content, boolean endTag, String name)
 	{
@@ -67,6 +84,11 @@ public class Tag implements Serializable
 		this.name = name;
 	}
 
+	/**
+	 * Creates a new builder for {@link Tag} objects
+	 *
+	 * @return the new builder
+	 */
 	public static TagBuilder builder()
 	{
 		return new TagBuilder();
@@ -111,6 +133,13 @@ public class Tag implements Serializable
 		return getChildren().add(childTagPosition);
 	}
 
+	/**
+	 * Checks if the given object can be equal to this object, so that a subclass can refuse it
+	 *
+	 * @param other
+	 *            the other object
+	 * @return true, if the given object can be equal to this object
+	 */
 	protected boolean canEqual(final Object other)
 	{
 		return other instanceof Tag;
@@ -155,11 +184,23 @@ public class Tag implements Serializable
 			: this.getChildren().equals(other.getChildren());
 	}
 
+	/**
+	 * Gets the attributes of the tag
+	 *
+	 * @return the attributes of the tag
+	 */
 	public Map<String, String> getAttributes()
 	{
 		return this.attributes;
 	}
 
+	/**
+	 * Sets the attributes of the tag
+	 *
+	 * @param attributes
+	 *            the attributes of the tag
+	 * @return this object
+	 */
 	public Tag setAttributes(Map<String, String> attributes)
 	{
 		this.attributes = attributes;
@@ -176,33 +217,69 @@ public class Tag implements Serializable
 		return this.childTagPositions;
 	}
 
+	/**
+	 * Gets the children of the tag with their positions
+	 *
+	 * @return the children of the tag with their positions
+	 */
 	public List<ChildTagPosition> getChildTagPositions()
 	{
 		return this.childTagPositions;
 	}
 
+	/**
+	 * Sets the children of the tag with their positions
+	 *
+	 * @param childTagPositions
+	 *            the children of the tag with their positions
+	 * @return this object
+	 */
 	public Tag setChildTagPositions(List<ChildTagPosition> childTagPositions)
 	{
 		this.childTagPositions = childTagPositions;
 		return this;
 	}
 
+	/**
+	 * Gets the content of the tag
+	 *
+	 * @return the content of the tag
+	 */
 	public String getContent()
 	{
 		return this.content;
 	}
 
+	/**
+	 * Sets the content of the tag
+	 *
+	 * @param content
+	 *            the content of the tag
+	 * @return this object
+	 */
 	public Tag setContent(String content)
 	{
 		this.content = content;
 		return this;
 	}
 
+	/**
+	 * Gets the name
+	 *
+	 * @return the name
+	 */
 	public String getName()
 	{
 		return this.name;
 	}
 
+	/**
+	 * Sets the name
+	 *
+	 * @param name
+	 *            the name
+	 * @return this object
+	 */
 	public Tag setName(String name)
 	{
 		this.name = name;
@@ -226,11 +303,23 @@ public class Tag implements Serializable
 		return result;
 	}
 
+	/**
+	 * Gets the flag that signals if the tag has an end tag
+	 *
+	 * @return the flag that signals if the tag has an end tag
+	 */
 	public boolean isEndTag()
 	{
 		return this.endTag;
 	}
 
+	/**
+	 * Sets the flag that signals if the tag has an end tag
+	 *
+	 * @param endTag
+	 *            the flag that signals if the tag has an end tag
+	 * @return this object
+	 */
 	public Tag setEndTag(boolean endTag)
 	{
 		this.endTag = endTag;
@@ -281,6 +370,11 @@ public class Tag implements Serializable
 		return false;
 	}
 
+	/**
+	 * Creates a new builder with the values of this object
+	 *
+	 * @return the new builder
+	 */
 	public TagBuilder toBuilder()
 	{
 		return new TagBuilder().attributes(this.attributes)
@@ -344,6 +438,9 @@ public class Tag implements Serializable
 		return buffer.toString();
 	}
 
+	/**
+	 * The builder for {@link Tag} objects
+	 */
 	public static class TagBuilder
 	{
 		private Map<String, String> attributes;
@@ -356,35 +453,75 @@ public class Tag implements Serializable
 		{
 		}
 
+		/**
+		 * Sets the attributes of the tag
+		 *
+		 * @param attributes
+		 *            the attributes of the tag
+		 * @return this builder
+		 */
 		public TagBuilder attributes(Map<String, String> attributes)
 		{
 			this.attributes = attributes;
 			return this;
 		}
 
+		/**
+		 * Creates a new {@link Tag} object with the values of this builder
+		 *
+		 * @return the new object
+		 */
 		public Tag build()
 		{
 			return new Tag(attributes, childTagPositions, content, endTag, name);
 		}
 
+		/**
+		 * Sets the children of the tag with their positions
+		 *
+		 * @param childTagPositions
+		 *            the children of the tag with their positions
+		 * @return this builder
+		 */
 		public TagBuilder childTagPositions(List<ChildTagPosition> childTagPositions)
 		{
 			this.childTagPositions = childTagPositions;
 			return this;
 		}
 
+		/**
+		 * Sets the content of the tag
+		 *
+		 * @param content
+		 *            the content of the tag
+		 * @return this builder
+		 */
 		public TagBuilder content(String content)
 		{
 			this.content = content;
 			return this;
 		}
 
+		/**
+		 * Sets the flag that signals if the tag has an end tag
+		 *
+		 * @param endTag
+		 *            the flag that signals if the tag has an end tag
+		 * @return this builder
+		 */
 		public TagBuilder endTag(boolean endTag)
 		{
 			this.endTag = endTag;
 			return this;
 		}
 
+		/**
+		 * Sets the name
+		 *
+		 * @param name
+		 *            the name
+		 * @return this builder
+		 */
 		public TagBuilder name(String name)
 		{
 			this.name = name;

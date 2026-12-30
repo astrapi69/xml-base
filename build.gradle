@@ -1,7 +1,7 @@
 buildscript {
     repositories {
         maven {
-            url projectRepositoriesMavenUrl
+            url = projectRepositoriesMavenUrl
         }
     }
 }
@@ -12,11 +12,10 @@ plugins {
     id 'maven-publish'
     id 'signing'
     id 'jacoco'
-    alias(libs.plugins.lombok.plugin)
     alias(libs.plugins.gradle.versions.plugin)
-    alias(libs.plugins.license.gradle.plugin)
-    alias(libs.plugins.grgit.gradle)
+    alias(libs.plugins.nmcp.gradle.plugin)
     alias(libs.plugins.spotless.plugin.gradle)
+    alias(libs.plugins.test.results.complete)
     alias(libs.plugins.versionCatalogUpdate)
 }
 
@@ -27,33 +26,24 @@ description = "$rootProject.name"
 // import gradle files
 apply from: "gradle/dependencies.gradle"
 apply from: "gradle/formatting.gradle"
-apply from: "gradle/grgit.gradle"
-apply from: "gradle/licensing.gradle"
 apply from: "gradle/packaging.gradle"
 apply from: "gradle/publishing.gradle"
 apply from: "gradle/repositories.gradle"
+apply from: "gradle/tagging.gradle"
 apply from: "gradle/testing.gradle"
 apply from: "gradle/version-catalog-update.gradle"
+apply from: "gradle/api-compatibility.gradle"
 
 java {
-    sourceCompatibility = "$projectSourceCompatibility" as Object
     toolchain {
         languageVersion = JavaLanguageVersion.of("$projectSourceCompatibility")
     }
 }
 
-tasks.withType(JavaCompile).configureEach { javaCompiler ->
+tasks.withType(JavaCompile).configureEach {
     options.encoding = "UTF-8"
     // uncomment the next line for build with compiler argument -Xlint:deprecation
     // options.compilerArgs << "-Xlint:deprecation"
     // uncomment the next line for build with compiler argument -Xlint:unchecked
     // options.compilerArgs << "-Xlint:unchecked"
 }
-
-tasks.named("test") {
-    it.mustRunAfter(tasks.named("jar"))
-}
-
-test.dependsOn(spotlessApply)
-
-apply from: "gradle/test-results-complete.gradle"
