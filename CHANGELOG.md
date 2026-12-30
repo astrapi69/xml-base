@@ -1,25 +1,48 @@
 ## Change log
 ----------------------
 
-Version 2.1-SNAPSHOT
+Version 3.0
 -------------
+
+BREAKING CHANGES:
+
+- JDK 25 is the minimum; version 2 ran on JDK 17 and later (#14)
+- the parsers and transformers read only what they are given: an xml, a schema or a stylesheet with an external entity,
+  and for a transformer and a schema also with an external DTD, ends the call with an exception. The README section
+  "External DTDs and entities" says what to do for an xml that needs them (#21)
+- DocumentBuilderFactoryInitializer.newDocumentBuilderFactory(String) reads the schema at once and throws an
+  IllegalArgumentException if it cannot; a schema that an xml names is ignored when a schema is given (#21)
+- ValidatorHandler.isValid() is true when no error was reported; it returned true when there was one. Whoever negated it
+  uses isValidationError() or drops the negation (#17)
+- a value that TemplateHandler fills in is written as text. Markup belongs into the template (#20)
+- the utility classes have private constructors (#14)
 
 ADDED:
 
-- new libs.versions.toml file for new automatic catalog versions update
-- new test dependency mockito-core
+- the module exports the packages io.github.astrapi69.xml.node and io.github.astrapi69.xml.tag (#18)
 
 CHANGED:
 
-- update gradle to new version 8.8
-- update of gradle-plugin dependency with id 'com.github.ben-manes.versions' to new patch version 0.51.0
-- update of gradle-plugin dependency with id 'org.ajoberstar.grgit' to new patch version 5.2.2
-- update of gradle-plugin dependency with id 'io.freefair.lombok' to new patch version 8.6
-- update of gradle-plugin dependency with id 'com.diffplug.spotless' to new beta version 7.0.0.BETA1
-- update of dependency throwable to new major version 3
-- update of test dependency file-worker to new minor version 17.2
-- update of test dependency silly-io to new version 3.1
-- replaced obsolete package.html with package-info.java files
+- DocumentBuilderFactoryInitializer uses the parser of the JDK, needs no Apache Xerces for a schema, and does not set the
+  system property javax.xml.parsers.DocumentBuilderFactory (#21)
+- SchemaInitializer uses the schema factory of the JDK (#21)
+- a transformer of TransformerFactoryInitializer reads an xml that comes as a stream or a file with a parser of its own
+  (#21)
+- throwable, the only library xml-base brings along, is 3; version 2 brought 2.3
+- the build runs on Gradle 9.9.4 with a version catalog, compares the API with version 2 and publishes through the
+  Central Portal (#14)
+- package-info.java files replace the obsolete package.html
+
+FIXED:
+
+- NodeType.getNodeType names the type a node has; every one of the twelve types was mapped to another one (#15)
+- Tag.toXmlString writes the whole content around several children, and removeAttribute returns the value it removed
+  (#16)
+- DocumentBuilderFactoryInitializer.parse(File) parses without a schema; it looked for one with the name of the xml file,
+  so ValidatorExtensions.validateSchema(File, File, ErrorHandler) reported an error for a valid file (#17)
+- DocumentExtensions.toFile closes the file it writes, and writes it in UTF-8 (#19)
+- OutputStreamWriterHandler and TemplateHandler escape text and attribute values, so the written xml is well-formed (#20)
+- TemplateHandler keeps a text that starts with a dollar sign and names no value, such as $5; it wrote null (#20)
 
 Version 2
 -------------
