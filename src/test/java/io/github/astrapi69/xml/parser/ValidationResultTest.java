@@ -52,10 +52,10 @@ public class ValidationResultTest
 	}
 
 	@Test
-	public void aFileThatFitsItsSchema_reportsAnError() throws Exception
+	public void aFileThatFitsItsSchema_reportsNoError() throws Exception
 	{
 		final ValidatorHandler handler = validate("dataset.xml");
-		assertTrue(handler.isValidationError());
+		assertFalse(handler.isValidationError());
 		assertTrue(handler.isValid());
 	}
 
@@ -66,18 +66,18 @@ public class ValidationResultTest
 	}
 
 	@Test
-	public void aNewHandler_isNotValid()
+	public void aNewHandler_isValid()
 	{
-		assertFalse(new ValidatorHandler().isValid());
+		assertTrue(new ValidatorHandler().isValid());
 	}
 
 	@Test
-	public void parse_reportsAnErrorForAWellFormedFile() throws Exception
+	public void parse_reportsNoErrorForAWellFormedFile() throws Exception
 	{
 		final ValidatorHandler handler = new ValidatorHandler();
 		DocumentBuilderFactoryInitializer
 			.parse(new File(PathFinder.getSrcTestResourcesDir(), "test-xml.xml"), handler);
-		assertTrue(handler.isValidationError());
+		assertFalse(handler.isValidationError());
 	}
 
 }

@@ -95,7 +95,7 @@ public class ValidatorHandlerTest
 		saxHandler = new ValidatorHandler();
 		saxHandler.setValidationError(true);
 		actual = saxHandler.isValid();
-		expected = true;
+		expected = false;
 		assertEquals(expected, actual);
 		assertTrue(saxHandler.isValidationError());
 	}

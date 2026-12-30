@@ -175,7 +175,8 @@ public final class DocumentBuilderFactoryInitializer
 	}
 
 	/**
-	 * Parses the given xml {@link File} object and the given {@link ErrorHandler} object
+	 * Parses the given xml {@link File} object without a validation and reports to the given
+	 * {@link ErrorHandler} object
 	 *
 	 * @param xml
 	 *            the {@link File} object
@@ -193,8 +194,7 @@ public final class DocumentBuilderFactoryInitializer
 	public static Document parse(final File xml, final ErrorHandler errorHandler)
 		throws SAXException, ParserConfigurationException, IOException
 	{
-		final DocumentBuilder builder = DocumentBuilderFactoryInitializer
-			.newDocumentBuilder(xml.getName());
+		final DocumentBuilder builder = DocumentBuilderFactoryInitializer.newDocumentBuilder();
 		if (errorHandler != null)
 		{
 			builder.setErrorHandler(errorHandler);
