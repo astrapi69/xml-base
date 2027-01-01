@@ -9,7 +9,8 @@ BREAKING CHANGES:
 - JDK 25 is the minimum; version 2 ran on JDK 17 and later (#14)
 - the parsers and transformers read only what they are given: an xml, a schema or a stylesheet with an external entity,
   and for a transformer and a schema also with an external DTD, ends the call with an exception. The README section
-  "External DTDs and entities" says what to do for an xml that needs them (#21)
+  "External DTDs and entities" says what to do for an xml that needs them (#21,
+  [advisory](https://github.com/astrapi69/xml-base/security/advisories/GHSA-m3rh-5q4g-87xx))
 - DocumentBuilderFactoryInitializer.newDocumentBuilderFactory(String) reads the schema at once and throws an
   IllegalArgumentException if it cannot; a schema that an xml names is ignored when a schema is given (#21)
 - ValidatorHandler.isValid() is true when no error was reported; it returned true when there was one. Whoever negated it
